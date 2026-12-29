@@ -1,0 +1,347 @@
+{
+  "person": {
+    "name": "Abu Al-Najjar",
+    "role": "Security engineer & software developer",
+    "location": "Cincinnati, Ohio",
+    "email": "abu@abualnajjar.com",
+    "github": "https://github.com/abedabadoo",
+    "linkedin": "https://www.linkedin.com/in/abualnajjar/",
+    "intro": "I work across security operations, cloud infrastructure, and automation. I build and share open-source tools for people who want more control over the software they use.",
+    "about": [
+      "I studied fashion design at Indiana University before moving into security and technology. That background still influences how I approach software, from how a system is put together to how someone experiences it in their day-to-day work.",
+      "Professionally, I have worked in security operations, cloud security, vulnerability management, and compliance engineering. My independent projects are where I explore those problems more deeply, test ideas, and share the implementation so others can learn from it and build on it.",
+      "Away from the computer, I enjoy working on cars, sewing and leatherwork, barbering, horror, and the occasional Chicago sports game. I like building things, whether the material is code, fabric, or metal."
+    ],
+    "experience": [
+      {
+        "company": "WhiteDog Cyber",
+        "title": "Information Security Analyst",
+        "dates": "Sep 2026 – Present",
+        "location": "Cincinnati, Ohio",
+        "summary": "Security operations and incident investigation in a 24/7 SOC serving multiple customer environments.",
+        "highlights": [
+          "Monitor security events, investigate alerts, and correlate logs across SIEM platforms and security devices.",
+          "Assess incident severity, support response and escalation, and document findings for analysts and customers.",
+          "Research emerging threats and vulnerabilities, applying network and system context to security investigations."
+        ],
+        "skills": ["SIEM", "Incident response", "Threat analysis", "Network security"]
+      },
+      {
+        "company": "Procter & Gamble",
+        "title": "Security Engineer",
+        "dates": "Jul 2024 – Jul 2026",
+        "location": "Cincinnati, Ohio",
+        "summary": "Cloud security engineering, security automation, compliance evidence, and incident response.",
+        "highlights": [
+          "Led an ISO/IEC 27001:2022 internal audit across 127 controls with zero nonconformities.",
+          "Managed SOC 2 Type II and ISO 27001 evidence, remediating and re-evidencing more than 30 controls.",
+          "Hardened AWS infrastructure using infrastructure as code, including IAM key rotation, EC2 IMDSv2, and KMS and RDS configuration checks.",
+          "Built incident-response workflows and an LLM-powered Slack assistant for querying compliance information in OneTrust."
+        ],
+        "skills": ["AWS", "Infrastructure as code", "ISO 27001", "SOC 2", "Python", "OneTrust"]
+      },
+      {
+        "company": "Cloverleaf.me",
+        "title": "InfoSec & DevOps Intern",
+        "dates": "May 2023 – Jul 2024",
+        "location": "Cincinnati, Ohio",
+        "summary": "Vulnerability operations, security monitoring, and DevOps automation in a SaaS environment.",
+        "highlights": [
+          "Managed a bug bounty program with more than 200 submissions and reduced typical turnaround from roughly a month to a week or less.",
+          "Configured Datadog security monitoring, Slack workflows, and recurring OWASP ZAP scans with remediation tracking.",
+          "Built self-service SSO escalation with automated access-revocation checks and automated vulnerability evidence uploads to Drata."
+        ],
+        "skills": ["Datadog", "OWASP ZAP", "SSO", "Git", "Drata", "Automation"]
+      }
+    ],
+    "education": {
+      "institution": "Indiana University Bloomington",
+      "degree": "Bachelor's degree, Fashion Design",
+      "dates": "2017 – 2021",
+      "detail": "GPA 3.8"
+    },
+    "certifications": [
+      "CompTIA Security+",
+      "Google Cybersecurity Professional Certificate",
+      "OpenSSF Developing Secure Software Certificate",
+      "AI Ready Ohio Certificate",
+      "Python/SQL Career Accelerator"
+    ],
+    "skill_groups": [
+      {"title": "Security operations", "items": ["SIEM & log analysis", "Alert triage", "Incident response", "Vulnerability management", "Network security", "Datadog", "OWASP ZAP"]},
+      {"title": "Cloud & reliability", "items": ["AWS", "Azure", "Google Cloud", "Linux", "Terraform & IaC", "Docker", "Kubernetes labs", "Prometheus"]},
+      {"title": "Software & automation", "items": ["Python", "SQL", "REST APIs", "Git", "GitHub Actions", "GitLab", "LLMs & RAG"]},
+      {"title": "Governance & access", "items": ["ISO/IEC 27001", "SOC 2 Type II", "NIST controls", "IAM & RBAC", "SAML & SSO", "Drata", "OneTrust"]}
+    ],
+    "interests": ["Automotive tinkering", "Sewing & leatherwork", "Barbering", "Horror", "Chicago sports", "True crime & cold cases"]
+  },
+  "projects": [
+    {
+      "slug": "jobpilot",
+      "name": "JobPilot",
+      "type": "Desktop application",
+      "categories": ["desktop", "ai"],
+      "status": "Existing desktop release",
+      "license": "MIT",
+      "summary": "A local job discovery and application workspace that connects relevant opportunities, fit scoring, and tailored documents.",
+      "problem": "Finding a role, understanding its requirements, preparing a tailored application, and remembering where you have applied can become four separate workflows. JobPilot brings them into one desktop workspace and keeps application history with the applicant.",
+      "built": [
+        {"title": "Job discovery", "text": "Collects openings from public employer feeds and supported sources, receives email alerts, and normalizes posting dates and identities."},
+        {"title": "Fit and review", "text": "Ranks opportunities against a local applicant profile, identifies important job-description keywords, and explains the match before the user opens a posting."},
+        {"title": "Document handoff", "text": "Uses ResumeForge to prepare resume PDFs for review and allows the user to request a cover letter when needed."},
+        {"title": "Tracking and reliability", "text": "Keeps a durable local opportunity and application history, with native desktop controls and a readable troubleshooting workspace."}
+      ],
+      "flow": [
+        {"title": "Public sources", "text": "Job boards, employer feeds, email alerts"},
+        {"title": "Local matching", "text": "Posting identity, eligibility and fit"},
+        {"title": "ResumeForge", "text": "Targeted resume and optional cover letter"},
+        {"title": "Application history", "text": "User applies and tracks the result"}
+      ],
+      "evidence": "The existing Windows x64 and Intel macOS release is available through the project repository. The screenshot uses a fictional applicant and fictional postings. A more broadly configurable public edition is being planned for general job seekers, with local processing and free distribution.",
+      "stack": ["Python", "FastAPI", "SQLite", "PyWebView", "ResumeForge", "GitHub Actions"],
+      "visual": "jobpilot",
+      "links": [
+        {"label": "Source on GitHub", "url": "https://github.com/abedabadoo/jobpilot"},
+        {"label": "Existing releases", "url": "https://github.com/abedabadoo/jobpilot/releases"}
+      ]
+    },
+    {
+      "slug": "resumeforge",
+      "name": "ResumeForge",
+      "type": "Desktop application",
+      "categories": ["desktop", "ai"],
+      "status": "Existing desktop release",
+      "summary": "A local resume editor and PDF generator that turns a structured career profile into a role-specific, editable application document.",
+      "problem": "A useful tailored resume should address the role while remaining readable and easy to edit. Formatting should be reliable even when the writing model changes, and the user should be able to control the generated text.",
+      "built": [
+        {"title": "Job analysis", "text": "Extracts and ranks requirements from the posting so the applicant can review and change the priorities before generation."},
+        {"title": "Writing modes", "text": "Supports source-based rewriting, exact verified wording, and editable example achievements, with a choice of local writing models."},
+        {"title": "PDF engine", "text": "Separates content selection from typography, renders searchable text, and checks that the resulting document meets its layout constraints."},
+        {"title": "Desktop workflow", "text": "Provides a reusable career profile, document preview, editing, and checked PDF export on its native Windows and Intel macOS builds."}
+      ],
+      "flow": [
+        {"title": "Source profile", "text": "Experience, skills and education"},
+        {"title": "Job priorities", "text": "Extract and review requirements"},
+        {"title": "Tailoring", "text": "Select, rewrite or edit examples"},
+        {"title": "Checked PDF", "text": "Fit and layout validation"}
+      ],
+      "evidence": "The document shown here was rendered by the actual ResumeForge PDF engine from a fictional demonstration profile and passed the engine's quality review. The existing repository contains the implementation and published releases. Broader public onboarding and model recommendations are in planning.",
+      "stack": ["Python", "PySide6", "ReportLab", "Local LLMs", "Ollama", "PDF validation"],
+      "visual": "resumeforge",
+      "links": [
+        {"label": "Source on GitHub", "url": "https://github.com/abedabadoo/resumeforge"},
+        {"label": "Existing releases", "url": "https://github.com/abedabadoo/resumeforge/releases"}
+      ]
+    },
+    {
+      "slug": "beacon",
+      "name": "Beacon",
+      "type": "Security operations tool",
+      "categories": ["security", "ai"],
+      "status": "Public source",
+      "summary": "A self-hosted security operations tool that connects log storage, Sigma detections, local model-assisted triage, and compliance evidence.",
+      "problem": "Security analysts need context when an alert arrives. Compliance teams need evidence that controls operated. Beacon explores how one local pipeline can connect those tasks and make detection results easier to interpret.",
+      "built": [
+        {"title": "Event storage", "text": "Uses ClickHouse to store security events and supports inspection through a Grafana dashboard."},
+        {"title": "Detection pipeline", "text": "Runs Sigma rules and annotates matching events with MITRE ATT&CK techniques."},
+        {"title": "Model-assisted triage", "text": "Uses a locally served Ollama model to produce an incident summary, severity, and a suggested containment action for analyst review."},
+        {"title": "Control mapping", "text": "Associates detections with SOC 2 and NIST controls using a versioned mapping catalog."}
+      ],
+      "flow": [
+        {"title": "Security events", "text": "Collect and normalize logs"},
+        {"title": "ClickHouse", "text": "Store and query events"},
+        {"title": "Sigma", "text": "Detect and map ATT&CK techniques"},
+        {"title": "Ollama + evidence", "text": "Triage and map control evidence"}
+      ],
+      "evidence": "This is an independent local security tooling project. The repository documents a Docker-based setup with Ollama, a local database, detection rules, and Grafana. The model output is intended to support an analyst's review.",
+      "stack": ["Python", "ClickHouse", "Sigma", "MITRE ATT&CK", "Ollama", "Grafana", "Docker"],
+      "visual": "flow",
+      "links": [{"label": "Source on GitHub", "url": "https://github.com/abedabadoo/beacon"}]
+    },
+    {
+      "slug": "kubernetes-resilience-lab",
+      "name": "Kubernetes Resilience Lab",
+      "type": "Reliability experiment",
+      "categories": ["cloud"],
+      "status": "Measured local experiment",
+      "license": "MIT",
+      "summary": "A reproducible fault-experiment platform comparing baseline and hardened service behavior with client-side SLO measurements.",
+      "problem": "A container can look healthy while customers are receiving failed or incomplete responses. This lab measures the request from the client's perspective and explores how a service can degrade when an optional dependency fails.",
+      "built": [
+        {"title": "Controlled comparison", "text": "Uses a two-service catalog and recommendations workload with baseline and hardened configurations, fixed request schedules, and reproducible faults."},
+        {"title": "Bounded degradation", "text": "The hardened service limits its optional dependency call and returns a clearly marked partial result when recommendations are unavailable."},
+        {"title": "Client-side evidence", "text": "Tracks timely usable responses separately from full-quality responses, latency, client drops, and recovery windows."},
+        {"title": "Cluster scenarios", "text": "Includes Kubernetes manifests and scripts for dependency outages, catalog pod loss, and load experiments."}
+      ],
+      "flow": [
+        {"title": "Experiment driver", "text": "Fixed arrival rate and fault window"},
+        {"title": "Catalog service", "text": "Baseline or hardened workload"},
+        {"title": "Optional dependency", "text": "Inject a controlled failure"},
+        {"title": "Client evidence", "text": "Availability, quality and recovery"}
+      ],
+      "evidence": "The committed result is a real loopback HTTP experiment with 60 offered requests per variant during the settled outage window. The baseline returned one timely usable response, while the hardened service returned 60. Of the hardened responses, 59 were explicitly degraded. Both variants returned one full-quality response. This evidence comes from a small local run, and Kubernetes-specific behavior requires a cluster run.",
+      "stack": ["Python", "Kubernetes", "kind", "Prometheus", "SLOs", "Fault injection"],
+      "visual": "resilience",
+      "links": [
+        {"label": "Source on GitHub", "url": "https://github.com/abedabadoo/kubernetes-resilience-lab"},
+        {"label": "Recorded results", "url": "https://github.com/abedabadoo/kubernetes-resilience-lab/tree/main/results/local-http"}
+      ]
+    },
+    {
+      "slug": "slo-release-gate",
+      "name": "SLO Release Gate",
+      "type": "Progressive delivery tool",
+      "categories": ["cloud", "security"],
+      "status": "Reference implementation",
+      "license": "MIT",
+      "summary": "A fail-closed release evaluator that compares a canary against its stable baseline with Prometheus metrics and writes auditable decisions.",
+      "problem": "A successful deployment or passing health check can hide an increase in request errors or latency. The release gate makes promotion conditional on several complete observation windows and trustworthy measurement.",
+      "built": [
+        {"title": "Policy evaluation", "text": "Combines absolute SLO limits, baseline-relative comparisons, sample thresholds, and telemetry freshness checks."},
+        {"title": "Three decisions", "text": "Produces PROMOTE, REJECT, or HOLD. Incomplete or stale data leads to HOLD, allowing an orchestrator to stop and investigate."},
+        {"title": "Auditable evidence", "text": "Writes decision JSON containing revision and policy identity, window measurements, and finding codes."},
+        {"title": "Separation of responsibility", "text": "Evaluates rollout conditions and returns exit codes. The deployment controller retains the infrastructure-changing responsibility."}
+      ],
+      "flow": [
+        {"title": "Stable + canary", "text": "Revision-specific telemetry"},
+        {"title": "Prometheus", "text": "Complete observation windows"},
+        {"title": "Policy evaluator", "text": "SLO limits and evidence checks"},
+        {"title": "Decision + JSON", "text": "Orchestrator controls the action"}
+      ],
+      "evidence": "The fast local demo exercises the real client, evaluator, exit codes, and evidence writer against a deterministic HTTP fixture. It includes healthy, regression, low-traffic, and missing-telemetry cases. The repository also provides a Prometheus integration smoke-test stack. The documented evidence comes from controlled test scenarios.",
+      "stack": ["Python", "Prometheus", "PromQL", "SLOs", "CI/CD", "Docker Compose"],
+      "visual": "release-gate",
+      "links": [
+        {"label": "Source on GitHub", "url": "https://github.com/abedabadoo/slo-release-gate"},
+        {"label": "Design and threat model", "url": "https://github.com/abedabadoo/slo-release-gate/blob/main/docs/design.md"}
+      ]
+    },
+    {
+      "slug": "iac-guardrails",
+      "name": "IaC Guardrails",
+      "type": "Policy-as-code",
+      "categories": ["cloud", "security"],
+      "status": "Public source",
+      "license": "MIT",
+      "summary": "A Terraform policy gate using OPA and Rego, with security controls mapped to CIS, SOC 2, and NIST frameworks.",
+      "problem": "Security misconfigurations can make it through code review and become audit findings or infrastructure incidents. This project puts testable security requirements into the same workflow that reviews and deploys infrastructure.",
+      "built": [
+        {"title": "Plan evaluation", "text": "Scans Terraform plans using OPA and policy definitions written in Rego."},
+        {"title": "Control traceability", "text": "Links policy findings to CIS AWS Foundations, SOC 2, and NIST 800-53 control references."},
+        {"title": "CI enforcement", "text": "Uses automated pass/fail checks in CI and turns results into readable compliance evidence."}
+      ],
+      "flow": [
+        {"title": "Terraform plan", "text": "Infrastructure change as input"},
+        {"title": "OPA / Rego", "text": "Evaluate versioned policies"},
+        {"title": "CI gate", "text": "Return actionable violations"},
+        {"title": "Audit evidence", "text": "Map checks to controls"}
+      ],
+      "evidence": "The repository publishes policy source, CI configuration, and test fixtures. It is a reusable reference implementation for reviewing infrastructure changes and producing control evidence.",
+      "stack": ["Terraform", "Open Policy Agent", "Rego", "GitHub Actions", "CIS", "NIST"],
+      "visual": "flow",
+      "links": [{"label": "Source on GitHub", "url": "https://github.com/abedabadoo/iac-guardrails"}]
+    },
+    {
+      "slug": "aws-secure-baseline-terraform",
+      "name": "AWS Secure Baseline",
+      "type": "Cloud infrastructure reference",
+      "categories": ["cloud", "security"],
+      "status": "Public source",
+      "license": "MIT",
+      "summary": "Reusable Terraform modules for AWS logging, identity hygiene, network segmentation, and configuration tracking.",
+      "problem": "A new cloud account should have a consistent security foundation before workloads are added. This project models a documented baseline and uses automated scanning to make review repeatable.",
+      "built": [
+        {"title": "Logging and storage", "text": "Configures multi-region CloudTrail and encrypted log buckets with the needed bucket policies."},
+        {"title": "Network and identity", "text": "Provides a segmented VPC, IAM password policy, and an audit role through independently reusable modules."},
+        {"title": "Configuration visibility", "text": "Includes AWS Config and CI scanning with Checkov and tfsec, with a sample audit report for review."}
+      ],
+      "flow": [
+        {"title": "Cloud account", "text": "Secure baseline inputs"},
+        {"title": "Terraform modules", "text": "Logging, VPC, IAM, Config"},
+        {"title": "Security scans", "text": "Checkov and tfsec in CI"},
+        {"title": "Audit report", "text": "Document findings and remediation"}
+      ],
+      "evidence": "The public code includes independently usable modules and a sample baseline audit report. It serves as a reference configuration and a portfolio example of how to connect infrastructure engineering with GRC review.",
+      "stack": ["AWS", "Terraform", "CloudTrail", "IAM", "AWS Config", "Checkov", "tfsec"],
+      "visual": "flow",
+      "links": [
+        {"label": "Source on GitHub", "url": "https://github.com/abedabadoo/aws-secure-baseline-terraform"},
+        {"label": "Sample audit report", "url": "https://github.com/abedabadoo/aws-secure-baseline-terraform/blob/main/docs/sample-baseline-audit-report.md"}
+      ]
+    },
+    {
+      "slug": "devsecops-ci-cd-sprint-demo",
+      "name": "DevSecOps CI/CD Demo",
+      "type": "Security engineering demo",
+      "categories": ["security", "cloud"],
+      "status": "Public source",
+      "license": "MIT",
+      "summary": "A gated GitHub Actions pipeline demonstrating how security findings can stop a build and surface as reviewable artifacts.",
+      "problem": "Adding scanners to a CI pipeline is only part of the job. Engineers need predictable failure conditions, actionable output, and a way to prove that the gate catches intentionally vulnerable changes.",
+      "built": [
+        {"title": "Build and test", "text": "Runs standard application build and test steps for a small Node/Express demonstration service."},
+        {"title": "Security scanning", "text": "Integrates Semgrep, Gitleaks, dependency auditing, and Trivy filesystem and container image checks."},
+        {"title": "Gating and reporting", "text": "Stops the workflow for configured finding severities and publishes scanner outputs, including SARIF, for review."}
+      ],
+      "flow": [
+        {"title": "Push / pull request", "text": "Run the CI workflow"},
+        {"title": "Build + test", "text": "Validate application changes"},
+        {"title": "Security scans", "text": "SAST, secrets, dependencies, images"},
+        {"title": "Release gate", "text": "Fail or report according to severity"}
+      ],
+      "evidence": "The repository documents its pipeline stages and includes a deliberately vulnerable demonstration branch. This is a small reference app used to demonstrate pipeline behavior and reporting.",
+      "stack": ["GitHub Actions", "Semgrep", "Gitleaks", "Trivy", "Node.js", "Docker", "SARIF"],
+      "visual": "flow",
+      "links": [{"label": "Source on GitHub", "url": "https://github.com/abedabadoo/devsecops-ci-cd-sprint-demo"}]
+    },
+    {
+      "slug": "grc-rag-assistant",
+      "name": "GRC RAG Assistant",
+      "type": "Applied AI reference",
+      "categories": ["security", "ai"],
+      "status": "Public source",
+      "license": "MIT",
+      "summary": "A retrieval-augmented question-and-answer assistant for security policies and compliance documents, with sources cited in the answer.",
+      "problem": "Security and compliance teams repeatedly look up the same requirements across policy documents and control frameworks. A useful assistant should find the relevant source and make it clear where its answer came from.",
+      "built": [
+        {"title": "Document indexing", "text": "Processes user-supplied source documents, builds local embeddings, and stores indexed chunks in Chroma."},
+        {"title": "Retrieval", "text": "Finds relevant chunks for a policy or control question and passes the supporting material into the generation step."},
+        {"title": "Cited answers", "text": "Uses Claude as the configured generation model and includes source context so answers can be checked against the underlying material."}
+      ],
+      "flow": [
+        {"title": "Policy documents", "text": "User-supplied source material"},
+        {"title": "Local embeddings", "text": "Chunk and index text"},
+        {"title": "Chroma", "text": "Retrieve supporting passages"},
+        {"title": "Claude", "text": "Generate an answer with citations"}
+      ],
+      "evidence": "The repository documents the retrieval architecture and supported compliance topics, including SOC 2, ISO 27001, and NIST 800-53. Local embedding and indexing are distinct from the configured Claude generation step. The project is a reference implementation of grounded Q&A.",
+      "stack": ["Python", "Chroma", "Embeddings", "Retrieval-augmented generation", "Claude", "GRC"],
+      "visual": "flow",
+      "links": [{"label": "Source on GitHub", "url": "https://github.com/abedabadoo/grc-rag-assistant"}]
+    },
+    {
+      "slug": "llm-serve",
+      "name": "LLM Serve",
+      "type": "Model-serving prototype",
+      "categories": ["ai", "cloud"],
+      "status": "Experimental source",
+      "summary": "A compact FastAPI prototype exposing a CPU-friendly text-generation model with health endpoints and Prometheus instrumentation.",
+      "problem": "Even a small inference service benefits from explicit health checks, visibility into latency, and a defined completion endpoint. This prototype explores those pieces on hardware that can run a lightweight model.",
+      "built": [
+        {"title": "Inference endpoint", "text": "Wraps a small Transformers text-generation pipeline behind a FastAPI completion route."},
+        {"title": "Service health", "text": "Exposes health and readiness routes along with a Prometheus metrics endpoint."},
+        {"title": "Operational metrics", "text": "Tracks in-flight requests, completion outcomes, and latency around the generation call."}
+      ],
+      "flow": [
+        {"title": "Completion request", "text": "Prompt and token limit"},
+        {"title": "FastAPI", "text": "Request lifecycle and health routes"},
+        {"title": "DistilGPT2", "text": "Lightweight CPU inference prototype"},
+        {"title": "Prometheus", "text": "Request and latency metrics"}
+      ],
+      "evidence": "The public repository contains the small FastAPI application and model wrapper. The documented scope is an early prototype with basic liveness and readiness routes.",
+      "stack": ["Python", "FastAPI", "Transformers", "DistilGPT2", "Prometheus"],
+      "visual": "flow",
+      "links": [{"label": "Source on GitHub", "url": "https://github.com/abedabadoo/llm-serve"}]
+    }
+  ]
+}

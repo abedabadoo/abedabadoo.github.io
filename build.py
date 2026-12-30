@@ -6,6 +6,7 @@ import html
 import json
 import shutil
 from datetime import date
+from hashlib import sha256
 from pathlib import Path
 from string import Template
 from urllib.parse import urlparse
@@ -20,6 +21,10 @@ PERSON = DATA["person"]
 PROJECTS = DATA["projects"]
 PROJECT_BY_SLUG = {project["slug"]: project for project in PROJECTS}
 BASE = Template((ROOT / "templates" / "base.html").read_text(encoding="utf-8"))
+ASSET_VERSION = sha256(b"".join(
+    (ROOT / "assets" / name).read_bytes()
+    for name in ("site.css", "site.js", "globe.js", "globe-land.js")
+)).hexdigest()[:12]
 CATEGORIES = {
     "security": "Security",
     "cloud": "Cloud & reliability",
@@ -108,6 +113,7 @@ def page(path: str, title: str, description: str, body: str, *, active: str = ""
             canonical=esc(f"{SITE}{canonical_path}"),
             social_image=f"{SITE}/assets/images/materials.webp",
             prefix=prefix,
+            asset_version=ASSET_VERSION,
             body_class=esc(body_class),
             header=header(prefix, active),
             content=body,
@@ -126,16 +132,51 @@ def flow(project: dict, *, compact: bool = False) -> str:
     return f'<ol class="{css}" aria-label="System components in processing order">{nodes}</ol>'
 
 
-def evidence_panel(prefix: str, *, hero: bool = False) -> str:
-    heading = "Resilience under failure" if hero else "What survived the outage?"
-    heading_tag = "h2" if hero else "h3"
-    project_link = link(f"{prefix}projects/kubernetes-resilience-lab/", "Explore the experiment", "text-link evidence-link") if hero else ""
+def network_atlas() -> str:
+    scenarios = (
+        ("detection", "Detection", "beacon", "Log ingestion → Sigma rule match → triage"),
+        ("resilience", "Resilience", "kubernetes-resilience-lab", "1/60 → 60/60 usable responses in a recorded lab"),
+        ("release", "Release", "slo-release-gate", "Canary evidence → policy check → release decision"),
+    )
+    initial_key, _, initial_slug, initial_description = scenarios[0]
+    initial_project = PROJECT_BY_SLUG[initial_slug]
+    controls = []
+    for key, label, slug, description in scenarios:
+        project = PROJECT_BY_SLUG[slug]
+        controls.append(
+            f'<button type="button" data-atlas-mode="{key}" aria-pressed="{str(key == initial_key).lower()}" '
+            f'data-project-url="{project_url("./", project)}" data-project-name="{esc(project["name"])}" '
+            f'data-description="{esc(description)}">{label}</button>'
+        )
     return f"""
+<section class="network-atlas" data-network-atlas data-atlas-module="assets/globe.js?v={ASSET_VERSION}" aria-labelledby="atlas-title">
+  <div class="atlas-header">
+    <div>
+      <h2 id="atlas-title">Network atlas</h2>
+      <p class="atlas-subtitle"><span aria-hidden="true"></span> Simulated network routes</p>
+    </div>
+    <button class="atlas-motion" type="button" data-atlas-motion aria-label="Pause globe rotation" hidden><span data-atlas-motion-icon aria-hidden="true">Ⅱ</span><span data-atlas-motion-label>Pause</span></button>
+  </div>
+  <div class="atlas-stage" data-atlas-stage>
+    <img class="atlas-poster" src="assets/images/globe-poster.webp" width="1000" height="820" alt="Dotted world globe with example network locations" fetchpriority="high">
+    <canvas data-atlas-canvas width="1000" height="820" tabindex="0" role="img" aria-label="World globe with animated example network routes. Use the arrow keys to rotate." aria-describedby="atlas-gesture" hidden></canvas>
+    <span class="atlas-gesture" id="atlas-gesture" data-atlas-gesture hidden>Drag to rotate</span>
+  </div>
+  <div class="atlas-modes" data-atlas-options role="group" aria-label="Explore a network scenario" hidden>{''.join(controls)}</div>
+  <div class="atlas-readout">
+    <p data-atlas-description aria-live="polite">{esc(initial_description)}</p>
+    <a class="atlas-project" href="{project_url('./', initial_project)}" data-atlas-project><span data-atlas-project-name>{esc(initial_project['name'])}</span><span aria-hidden="true">↗</span></a>
+  </div>
+</section>"""
+
+
+def evidence_panel() -> str:
+    return """
 <div class="evidence-panel" data-evidence-widget>
   <div class="evidence-top">
     <div>
       <p class="eyebrow"><span class="signal-dot"></span> Recorded experiment</p>
-      <{heading_tag}>{heading}</{heading_tag}>
+      <h3>What survived the outage?</h3>
     </div>
     <span class="evidence-sample">60 requests<br>per variant</span>
   </div>
@@ -155,7 +196,6 @@ def evidence_panel(prefix: str, *, hero: bool = False) -> str:
     </div>
   </div>
   <p class="evidence-explainer" data-evidence-description aria-live="polite">59 of 60 hardened responses degraded gracefully. One retained full quality. Baseline returned one usable response.</p>
-  {project_link}
 </div>"""
 
 
@@ -192,7 +232,7 @@ def project_visual(project: dict, prefix: str) -> str:
     if visual == "resumeforge":
         return f"""<figure class="project-figure project-figure--document"><img src="{prefix}assets/images/resumeforge-preview.webp" width="980" height="1268" alt="Checked one-page resume generated from the fictional Jordan Morgan profile"><figcaption>Actual ResumeForge output · fictional applicant</figcaption></figure>"""
     if visual == "resilience":
-        return evidence_panel(prefix)
+        return evidence_panel()
     if visual == "release-gate":
         return release_gate_panel()
     return f'<div class="architecture-panel"><p class="eyebrow">System design</p>{flow(project)}</div>'
@@ -262,10 +302,7 @@ def home_page() -> str:
         {link(PERSON['linkedin'], 'LinkedIn', 'social-link', external=True)}
       </div>
     </div>
-    <div class="hero-proof">
-      <img class="hero-texture" src="assets/images/materials.webp" width="1440" height="960" alt="" fetchpriority="high">
-      {evidence_panel('./', hero=True)}
-    </div>
+    {network_atlas()}
   </div>
 </section>
 <section class="results-strip" aria-label="Selected experience and project results">

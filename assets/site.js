@@ -178,3 +178,17 @@ document.querySelectorAll("[data-print-resume]").forEach((button) => {
   button.hidden = false;
   button.addEventListener("click", () => window.print());
 });
+
+const networkAtlas = document.querySelector("[data-network-atlas]");
+if (networkAtlas) {
+  import(new URL(networkAtlas.dataset.atlasModule, document.baseURI).href)
+    .then(({ mountNetworkAtlas }) => mountNetworkAtlas(networkAtlas))
+    .catch((error) => {
+      networkAtlas.querySelector("[data-atlas-canvas]").hidden = true;
+      networkAtlas.querySelector(".atlas-poster").hidden = false;
+      networkAtlas.querySelector("[data-atlas-motion]").hidden = true;
+      networkAtlas.querySelector("[data-atlas-options]").hidden = true;
+      networkAtlas.querySelector("[data-atlas-gesture]").hidden = true;
+      console.warn("The interactive globe could not load.", error);
+    });
+}

@@ -7,6 +7,7 @@ const navigation = document.querySelector("#site-navigation");
 
 if (menuButton && navigation) {
   menuButton.hidden = false;
+  const compactNavigation = window.matchMedia("(max-width: 800px), (max-width: 1000px) and (max-height: 520px), (max-width: 1000px) and (pointer: coarse)");
 
   function closeMenu(restoreFocus = false) {
     navigation.removeAttribute("data-open");
@@ -19,6 +20,7 @@ if (menuButton && navigation) {
       closeMenu();
     } else {
       navigation.dataset.open = "true";
+      navigation.scrollTop = 0;
       menuButton.setAttribute("aria-expanded", "true");
     }
   });
@@ -30,6 +32,16 @@ if (menuButton && navigation) {
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape" && navigation.dataset.open === "true") closeMenu(true);
   });
+
+  document.addEventListener("click", (event) => {
+    if (navigation.dataset.open === "true" && !navigation.contains(event.target) && !menuButton.contains(event.target)) {
+      closeMenu();
+    }
+  });
+
+  const resetOnLayoutChange = () => closeMenu();
+  if (compactNavigation.addEventListener) compactNavigation.addEventListener("change", resetOnLayoutChange);
+  else compactNavigation.addListener(resetOnLayoutChange);
 }
 
 const evidence = {

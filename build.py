@@ -160,7 +160,7 @@ def network_atlas() -> str:
   <div class="atlas-stage" data-atlas-stage>
     <img class="atlas-poster" src="assets/images/globe-poster.webp" width="1000" height="820" alt="Dotted world globe with example network locations" fetchpriority="high">
     <canvas data-atlas-canvas width="1000" height="820" tabindex="0" role="img" aria-label="World globe with animated example network routes. Use the arrow keys to rotate." aria-describedby="atlas-gesture" hidden></canvas>
-    <span class="atlas-gesture" id="atlas-gesture" data-atlas-gesture hidden>Drag to rotate</span>
+    <span class="atlas-gesture" id="atlas-gesture" data-atlas-gesture hidden>Drag or swipe to rotate</span>
   </div>
   <div class="atlas-modes" data-atlas-options role="group" aria-label="Explore a network scenario" hidden>{''.join(controls)}</div>
   <div class="atlas-readout">
@@ -288,10 +288,13 @@ def home_page() -> str:
     return f"""
 <section class="hero" id="top" aria-labelledby="hero-title">
   <div class="container hero-grid">
-    <div class="hero-copy">
+    <div class="hero-identity">
       <p class="eyebrow hero-location"><span class="location-mark" aria-hidden="true"></span>{esc(PERSON['location'])}</p>
       <h1 id="hero-title"><span>Abu</span> <span>Al-Najjar<span class="hero-period" aria-hidden="true">.</span></span></h1>
       <p class="hero-role">Security engineer <span>&amp;</span> software developer.</p>
+    </div>
+    {network_atlas()}
+    <div class="hero-content">
       <p class="hero-intro">{esc(PERSON['intro'])}</p>
       <div class="button-row">
         {link('#work', 'Explore my work', 'button button--primary')}
@@ -302,7 +305,6 @@ def home_page() -> str:
         {link(PERSON['linkedin'], 'LinkedIn', 'social-link', external=True)}
       </div>
     </div>
-    {network_atlas()}
   </div>
 </section>
 <section class="results-strip" aria-label="Selected experience and project results">

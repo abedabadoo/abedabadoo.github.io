@@ -330,7 +330,7 @@ export function mountNetworkAtlas(root) {
     const scale = Math.min(window.devicePixelRatio || 1, 2);
     const bufferWidth = Math.round(width * scale);
     const bufferHeight = Math.round(height * scale);
-    if (canvas.width === bufferWidth && canvas.height === bufferHeight && frame) return;
+    if (frame && frame.width === width && frame.height === height && canvas.width === bufferWidth && canvas.height === bufferHeight) return;
     canvas.width = bufferWidth;
     canvas.height = bufferHeight;
     ctx.setTransform(bufferWidth / width, 0, 0, bufferHeight / height, 0, 0);
@@ -379,9 +379,11 @@ export function mountNetworkAtlas(root) {
   }
 
   motionButton.addEventListener("click", () => setPlaying(!playing));
-  motionPreference.addEventListener("change", (event) => {
+  const onMotionChange = (event) => {
     if (event.matches) setPlaying(false);
-  });
+  };
+  if (motionPreference.addEventListener) motionPreference.addEventListener("change", onMotionChange);
+  else motionPreference.addListener(onMotionChange);
 
   modeButtons.forEach((button) => {
     button.addEventListener("click", () => {
@@ -442,7 +444,7 @@ export function mountNetworkAtlas(root) {
   root.dataset.mode = mode;
   updateMotionButton();
   if (typeof ResizeObserver !== "undefined") new ResizeObserver(resize).observe(stage);
-  else window.addEventListener("resize", resize);
+  window.addEventListener("resize", resize);
   if (typeof IntersectionObserver !== "undefined") {
     new IntersectionObserver(([entry]) => {
       inView = entry.isIntersecting;

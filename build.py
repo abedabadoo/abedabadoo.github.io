@@ -435,6 +435,7 @@ def detail_page(project: dict) -> str:
     if project.get("license"):
         metadata += f'<span>{esc(project["license"])} license</span>'
     extra_flow = "" if project["visual"] == "flow" else f'<section class="case-section case-section--flow"><h2>System design</h2>{flow(project)}</section>'
+    downloads = career_downloads() if project["slug"] == "career-workspace" else ""
     related = [item for item in PROJECTS if item["slug"] != project["slug"] and set(item["categories"]) & set(project["categories"])][:2]
     related_links = "".join(
         f'<a href="{project_url(prefix, item)}" class="related-link"><span>{esc(item["type"])}</span><strong>{esc(item["name"])}</strong></a>'
@@ -447,6 +448,7 @@ def detail_page(project: dict) -> str:
     <div class="detail-intro"><p class="eyebrow">{esc(project['type'])}</p><h1>{esc(project['name'])}</h1><p class="detail-summary">{esc(project['summary'])}</p><div class="detail-metadata">{metadata}</div><div class="button-row">{links}</div></div>
     <div class="detail-visual">{project_visual(project, prefix)}</div>
   </section>
+  {downloads}
   <section class="case-section case-problem"><h2>The problem</h2><p>{esc(project['problem'])}</p></section>
   <section class="case-section"><h2>What I built</h2><div class="case-feature-grid">{features}</div></section>
   {extra_flow}
@@ -454,6 +456,35 @@ def detail_page(project: dict) -> str:
   <section class="case-section case-stack"><h2>Technology</h2>{tags(project['stack'])}</section>
   <section class="case-related"><div class="section-heading section-heading--split"><h2>More projects</h2>{link('../', 'View the library')}</div><div class="related-grid">{related_links}</div></section>
 </div>"""
+
+
+def career_downloads() -> str:
+    release = "https://github.com/abedabadoo/career-workspace/releases/download/dev-0.0.6/"
+    files = [
+        ("Windows 11 x64", "CareerWorkspace-0.0.6-windows-x64-setup.exe"),
+        ("Intel Mac", "CareerWorkspace-0.0.6-macos-x64.dmg"),
+        ("Apple Silicon Mac", "CareerWorkspace-0.0.6-macos-arm64.dmg"),
+    ]
+    buttons = "".join(link(release + filename, label, "button button--secondary", external=True) for label, filename in files)
+    return f"""<section class="case-section"><h2>Development downloads</h2>
+      <p>Version 0.0.6 is available for evaluation. Install the version matching your processor. These preview packages are unsigned; trusted distribution and clean-Mac verification are pending.</p>
+      <div class="button-row">{buttons}</div>
+      <p>Writing without a model is available offline. The optional model chooser checks available memory, processor, graphics and storage before recommending a download. Technology roles are the primary supported search focus.</p>
+      <div class="button-row">{link('privacy/', 'Product privacy policy')}{link('https://github.com/abedabadoo/career-workspace/blob/main/docs/code-signing-policy.md', 'Code signing policy', external=True)}{link('https://github.com/abedabadoo/career-workspace/issues', 'Report an issue', external=True)}</div>
+    </section>"""
+
+
+def career_privacy_page() -> str:
+    return f"""<article class="container plain-page">
+      {link('../', 'Back to Career Workspace', 'back-link')}
+      <h1>Career Workspace Privacy Policy</h1>
+      <p>Career Workspace is a local-first desktop application. Applicant information, job history, drafts and checked PDFs are saved on your computer. The application has no account service, advertising, telemetry or developer-operated applicant database.</p>
+      <h2>Optional network access</h2><p>When enabled by you, public job-board searches, model downloads, update checks and email connections contact their respective providers. Providers may receive connection information and requests necessary for those features. Resume writing and fit analysis run locally.</p>
+      <h2>Gmail and Outlook</h2><p>Mailbox connections are optional. The application requests read-only permission, reads recent matching job-alert messages, extracts job links and verifies supported employer postings. It does not send email, alter your mailbox, fetch attachments or store full message bodies. Account tokens remain in your operating system credential vault. Extracted URLs and resulting job records remain local. Mailbox information is never sold, used for advertising or model training, or transferred to the developer. Disconnect deletes the local credential; revoke access through your provider's account settings.</p>
+      <p>Career Workspace's use of information received from Google APIs will adhere to the {link('https://developers.google.com/terms/api-services-user-data-policy', 'Google API Services User Data Policy', external=True)}, including the Limited Use requirements.</p>
+      <h2>Portability and control</h2><p>You may explicitly export an encrypted archive, choose a shared private folder, or pair the Chrome companion to capture an active job posting. You decide what is shared. The app preserves local records during uninstall; delete them separately if desired.</p>
+      <h2>Contact</h2><p>For privacy or product questions, use the {link('https://github.com/abedabadoo/career-workspace/issues', 'project issue tracker', external=True)}. Do not include private documents, mailbox content or credentials in a public report. Security concerns can be reported using the {link('https://github.com/abedabadoo/career-workspace/security', 'repository security page', external=True)}.</p>
+    </article>"""
 
 
 def resume_page() -> str:
@@ -512,9 +543,10 @@ def build() -> None:
         page(f"projects/{project['slug']}/index.html", f"{project['name']} | Abu Al-Najjar", project["summary"], detail_page(project), active="work")
     page("resume/index.html", "Resume | Abu Al-Najjar", "Professional experience, technical skills, education, and certifications of Abu Al-Najjar.", resume_page(), active="resume", body_class="resume-layout")
     page("privacy/index.html", "Privacy | Abu Al-Najjar", "Privacy information for abualnajjar.com.", privacy_page())
+    page("projects/career-workspace/privacy/index.html", "Career Workspace Privacy Policy", "Local data, mailbox permissions, user control and privacy for Career Workspace.", career_privacy_page(), active="work")
     page("404.html", "Page not found | Abu Al-Najjar", "The requested portfolio page could not be found.", '<div class="container plain-page"><h1>Page not found</h1><p>This address may have changed.</p><a class="button button--primary" href="/">Return home</a></div>')
 
-    routes = ["/", "/projects/", "/resume/", "/privacy/"] + [f"/projects/{project['slug']}/" for project in PROJECTS]
+    routes = ["/", "/projects/", "/resume/", "/privacy/", "/projects/career-workspace/privacy/"] + [f"/projects/{project['slug']}/" for project in PROJECTS]
     sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     sitemap += "\n".join(f"  <url><loc>{xml_escape(SITE + route)}</loc></url>" for route in routes)
     (OUTPUT / "sitemap.xml").write_text(sitemap + "\n</urlset>\n", encoding="utf-8")

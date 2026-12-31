@@ -227,6 +227,8 @@ def release_gate_panel(*, compact: bool = False) -> str:
 
 def project_visual(project: dict, prefix: str) -> str:
     visual = project["visual"]
+    if visual == "career-workspace":
+        return f"""<figure class="project-figure project-figure--screen"><img src="{prefix}assets/images/career-workspace-dashboard.webp" width="1440" height="900" alt="Career Workspace public development dashboard with fictional opportunities and qualification scores"><figcaption>Career Workspace development preview · fictional workspace</figcaption></figure>"""
     if visual == "jobpilot":
         return f"""<figure class="project-figure project-figure--screen"><img src="{prefix}assets/images/jobpilot-dashboard.webp" width="1280" height="933" alt="JobPilot opportunities dashboard with fictional Security Engineer listings, fit scores, and application tracking"><figcaption>JobPilot dashboard · fictional example workspace</figcaption></figure>"""
     if visual == "resumeforge":

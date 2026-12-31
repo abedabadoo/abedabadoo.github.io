@@ -77,6 +77,36 @@
   },
   "projects": [
     {
+      "slug": "career-workspace",
+      "name": "Career Workspace",
+      "type": "Open-source desktop application",
+      "categories": ["desktop", "ai"],
+      "status": "Public development preview",
+      "license": "MIT",
+      "summary": "An independent, local-first successor to JobPilot and ResumeForge that combines job discovery, qualification matching, tailored PDFs and application tracking.",
+      "problem": "Job seekers need a way to manage their own applications without sending their employment history to another service. Career Workspace starts with an empty profile and brings the tools into one application, with optional local models and private data portability.",
+      "built": [
+        {"title": "Local discovery", "text": "Searches configured public employer boards, explains qualification fit, and keeps opportunities and application status in a local workspace."},
+        {"title": "Resume and cover letter editor", "text": "Supports adjustable job priorities, editable source-based writing and hypothetical suggestions, checked PDF previews and recoverable document versions."},
+        {"title": "Hardware-aware writing", "text": "Compares several pinned open-weight models using local CPU, memory, graphics and storage inspection. Model downloads and calibration are optional."},
+        {"title": "Private portability", "text": "Includes encrypted archives, user-controlled folder synchronization, manual email alert import and a paired Chrome companion."}
+      ],
+      "flow": [
+        {"title": "Public postings", "text": "Greenhouse, Lever and Ashby"},
+        {"title": "Local qualification review", "text": "Source evidence and explicit gaps"},
+        {"title": "ResumeForge", "text": "Editable content and checked PDF"},
+        {"title": "Application records", "text": "Local history and private portability"}
+      ],
+      "evidence": "The source is publicly available. The screenshot uses fictional applicant and employer data. Windows native development builds and Intel/Apple Silicon macOS build pipelines are part of the project. The stable signed release, provider-approved email clients and additional clean-device validation remain in progress.",
+      "stack": ["Python", "FastAPI", "SQLite", "ReportLab", "llama.cpp", "PyWebView", "GitHub Actions"],
+      "visual": "career-workspace",
+      "links": [
+        {"label": "Source on GitHub", "url": "https://github.com/abedabadoo/career-workspace"},
+        {"label": "Development downloads", "url": "https://github.com/abedabadoo/career-workspace/releases"},
+        {"label": "Privacy policy", "url": "https://github.com/abedabadoo/career-workspace/blob/main/docs/privacy.md"}
+      ]
+    },
+    {
       "slug": "jobpilot",
       "name": "JobPilot",
       "type": "Desktop application",
@@ -97,7 +127,7 @@
         {"title": "ResumeForge", "text": "Targeted resume and optional cover letter"},
         {"title": "Application history", "text": "User applies and tracks the result"}
       ],
-      "evidence": "The existing Windows x64 and Intel macOS release is available through the project repository. The screenshot uses a fictional applicant and fictional postings. A more broadly configurable public edition is being planned for general job seekers, with local processing and free distribution.",
+      "evidence": "The existing Windows x64 and Intel macOS release is available through the project repository. The screenshot uses a fictional applicant and fictional postings. Career Workspace is the independent public successor now in development.",
       "stack": ["Python", "FastAPI", "SQLite", "PyWebView", "ResumeForge", "GitHub Actions"],
       "visual": "jobpilot",
       "links": [
@@ -125,7 +155,7 @@
         {"title": "Tailoring", "text": "Select, rewrite or edit examples"},
         {"title": "Checked PDF", "text": "Fit and layout validation"}
       ],
-      "evidence": "The document shown here was rendered by the actual ResumeForge PDF engine from a fictional demonstration profile and passed the engine's quality review. The existing repository contains the implementation and published releases. Broader public onboarding and model recommendations are in planning.",
+      "evidence": "The document shown here was rendered by the actual ResumeForge PDF engine from a fictional demonstration profile and passed the engine's quality review. The existing repository contains the implementation and published releases. Career Workspace is the public successor, with configurable onboarding and local model recommendations.",
       "stack": ["Python", "PySide6", "ReportLab", "Local LLMs", "Ollama", "PDF validation"],
       "visual": "resumeforge",
       "links": [

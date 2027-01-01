@@ -228,7 +228,7 @@ def release_gate_panel(*, compact: bool = False) -> str:
 def project_visual(project: dict, prefix: str) -> str:
     visual = project["visual"]
     if visual == "career-workspace":
-        return f"""<figure class="project-figure project-figure--screen"><img src="{prefix}assets/images/career-workspace-dashboard.webp" width="1440" height="900" alt="RoleTenon public development dashboard with fictional opportunities and qualification scores"><figcaption>RoleTenon development preview · fictional workspace</figcaption></figure>"""
+        return f"""<figure class="project-figure project-figure--screen"><img src="{prefix}assets/images/career-workspace-dashboard.webp" width="1440" height="900" alt="RoleTenon public dashboard with fictional opportunities and qualification scores"><figcaption>RoleTenon 1.0 · fictional workspace</figcaption></figure>"""
     if visual == "jobpilot":
         return f"""<figure class="project-figure project-figure--screen"><img src="{prefix}assets/images/jobpilot-dashboard.webp" width="1280" height="933" alt="JobPilot opportunities dashboard with fictional Security Engineer listings, fit scores, and application tracking"><figcaption>JobPilot dashboard · fictional example workspace</figcaption></figure>"""
     if visual == "resumeforge":
@@ -459,15 +459,15 @@ def detail_page(project: dict) -> str:
 
 
 def career_downloads() -> str:
-    release = "https://github.com/abedabadoo/career-workspace/releases/download/dev-0.0.9/"
+    release = "https://github.com/abedabadoo/career-workspace/releases/download/v1.0.0/"
     files = [
-        ("Windows 11 x64", "RoleTenon-0.0.9-windows-x64-setup.exe"),
-        ("Intel Mac", "RoleTenon-0.0.9-macos-x64.dmg"),
-        ("Apple Silicon Mac", "RoleTenon-0.0.9-macos-arm64.dmg"),
+        ("Windows 11 x64", "RoleTenon-1.0.0-windows-x64-setup.exe"),
+        ("Intel Mac", "RoleTenon-1.0.0-macos-x64.dmg"),
+        ("Apple Silicon Mac", "RoleTenon-1.0.0-macos-arm64.dmg"),
     ]
     buttons = "".join(link(release + filename, label, "button button--secondary", external=True) for label, filename in files)
-    return f"""<section class="case-section"><h2>Development downloads</h2>
-      <p>Version 0.0.9 is available for evaluation. Install the version matching your processor. These preview packages are unsigned; trusted distribution and clean-Mac verification are pending.</p>
+    return f"""<section class="case-section"><h2>Download RoleTenon</h2>
+      <p>Version 1.0.0 is available for Windows and macOS. Choose the download matching your processor. These installers are unsigned and distributed manually; Windows signing, macOS notarization and physical Mac verification remain pending.</p>
       <div class="button-row">{buttons}</div>
       <p>Writing without a model is available offline. The optional model chooser checks available memory, processor, graphics and storage before recommending a download. An advanced user-owned writing endpoint is also available for manual drafting. Technology roles are the primary supported search focus.</p>
       <div class="button-row">{link('privacy/', 'Product privacy policy')}{link('https://github.com/abedabadoo/career-workspace/blob/main/docs/code-signing-policy.md', 'Code signing policy', external=True)}{link('https://github.com/abedabadoo/career-workspace/issues', 'Report an issue', external=True)}</div>

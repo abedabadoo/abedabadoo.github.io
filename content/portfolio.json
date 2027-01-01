@@ -81,7 +81,7 @@
       "name": "RoleTenon",
       "type": "Open-source desktop application",
       "categories": ["desktop", "ai"],
-      "status": "Public development preview",
+      "status": "Version 1.0 · public release",
       "license": "MIT",
       "summary": "An independent, local-first successor to JobPilot and ResumeForge that combines job discovery, qualification matching, tailored PDFs and application tracking.",
       "problem": "Job seekers need a way to manage their own applications without sending their employment history to another service. RoleTenon starts with an empty profile and brings the tools into one application, with optional local models and private data portability.",
@@ -102,7 +102,7 @@
       "visual": "career-workspace",
       "links": [
         {"label": "Source on GitHub", "url": "https://github.com/abedabadoo/career-workspace"},
-        {"label": "Development downloads", "url": "https://github.com/abedabadoo/career-workspace/releases"},
+        {"label": "Download RoleTenon", "url": "https://github.com/abedabadoo/career-workspace/releases"},
         {"label": "Privacy policy", "url": "https://abualnajjar.com/projects/roletenon/privacy/"}
       ]
     },
@@ -127,7 +127,7 @@
         {"title": "ResumeForge", "text": "Targeted resume and optional cover letter"},
         {"title": "Application history", "text": "User applies and tracks the result"}
       ],
-      "evidence": "The existing Windows x64 and Intel macOS release is available through the project repository. The screenshot uses a fictional applicant and fictional postings. RoleTenon is the independent public successor now in development.",
+      "evidence": "The existing Windows x64 and Intel macOS release is available through the project repository. The screenshot uses a fictional applicant and fictional postings. RoleTenon is the independent public successor, now released.",
       "stack": ["Python", "FastAPI", "SQLite", "PyWebView", "ResumeForge", "GitHub Actions"],
       "visual": "jobpilot",
       "links": [
